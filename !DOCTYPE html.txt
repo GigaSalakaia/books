@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>სახელი — წიგნები</title>
+  <style>
+    :root {
+      --bg: #f6f9ff;
+      --surface: #ffffff;
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --blue-soft: #eff6ff;
+      --blue-border: #dbeafe;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand svg {
+      width: 24px;
+      height: 24px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .site-name {
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1px dashed transparent;
+      outline: none;
+      white-space: nowrap;
+    }
+
+    .site-name:hover,
+    .site-name:focus {
+      border-color: #93c5fd;
+      background: var(--blue-soft);
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .cover {
+      position: relative;
+      height: 176px;
+      padding: 20px 22px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #1e3a8a 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .cover-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .cover-author {
+      position: relative;
+      font-size: 12px;
+      color: #dbeafe;
+      margin-bottom: 4px;
+      z-index: 1;
+    }
+
+    .cover-title {
+      position: relative;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      z-index: 1;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .field-label {
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .field-value {
+      color: var(--text);
+    }
+
+    .price-value {
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .header-inner {
+        grid-template-columns: 1fr auto;
+      }
+      .search-wrap {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H7a5 5 0 0 1 5 5v11a4 4 0 0 0-4-4H4.5A2.5 2.5 0 0 1 2 13.5v-7z"></path>
+          <path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H17a5 5 0 0 0-5 5v11a4 4 0 0 1 4-4h3.5a2.5 2.5 0 0 0 2.5-2.5v-7z"></path>
+        </svg>
+        <span id="siteName" class="site-name" contenteditable="true" title="დააჭირე სახელის შესაცვლელად">სახელი</span>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="მოძებნე წიგნი (მაგ: გულივერი, პატარა კაცები, ერთ ღამეში...)"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="header-actions">
+        <button id="openAddBtn" class="btn btn-primary" type="button">+ წიგნის დამატება</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="meta-bar">
+      <span id="countText">სულ: 30 წიგნი</span>
+      <span>მიახლოებითი ძიება ჩართულია</span>
+    </div>
+    <div id="booksGrid" class="grid"></div>
+  </main>
+
+  <div id="addModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">ახალი წიგნის დამატება</h2>
+      <form id="addForm">
+        <div class="form-group">
+          <label for="bookTitle">სახელი</label>
+          <input id="bookTitle" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="bookAuthor">ავტორი</label>
+          <input id="bookAuthor" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="bookSummary">მოკლე შინაარსი</label>
+          <textarea id="bookSummary" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="bookPrice">მიახლოებითი ფასი</label>
+          <input id="bookPrice" type="text" placeholder="მაგ: დაახლ. 12–16₾" required />
+        </div>
+        <div class="modal-actions">
+          <button id="cancelAddBtn" class="btn" type="button">გაუქმება</button>
+          <button class="btn btn-primary" type="submit">დამატება</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const BOOKS = [
+      {
+        title: "გულივერის მოგზაურობა",
+        author: "ჯონათან სვიფტი",
+        summary: "ერთი კაცი შემთხვევით ხვდება ქვეყნებში, სადაც ხან გოლიათია, ხან ჯუჯა — და გზადაგზა სასაცილოდ ამხელს ადამიანების სიბრიყვეს.",
+        price: "დაახლ. 11–15₾",
+        theme: "voyage",
+        tags: ["პატარა კაცები", "გოლიათები", "მოგზაურობა", "კუნძული", "სასაცილო"]
+      },
+      {
+        title: "პატარა პრინცი",
+        author: "ანტუან დე სენტ-ეგზიუპერი",
+        summary: "უდაბნოში ჩამოვარდნილი მფრინავი ხვდება პატარა ბიჭს სხვა პლანეტიდან და მეგობრობაზე, სითბოსა და უფროსების უცნაურობებზე ესაუბრება.",
+        price: "დაახლ. 10–14₾",
+        theme: "planet",
+        tags: ["მელა", "ვარდი", "პლანეტა", "უდაბნო", "მარტივი"]
+      },
+      {
+        title: "1984",
+        author: "ჯორჯ ორუელი",
+        summary: "მუდმივი თვალთვალის ქვეშ მყოფ ქვეყანაში კაცი ცდილობს საკუთარი ფიქრები მაინც შეინარჩუნოს, სანამ სისტემა ყველაფრის გადაწერას ცდილობს.",
+        price: "დაახლ. 14–19₾",
+        theme: "watch",
+        tags: ["თვალთვალი", "კონტროლი", "სისტემა", "მომავალი"]
+      },
+      {
+        title: "ფერმა ცხოველებისა",
+        author: "ჯორჯ ორუელი",
+        summary: "ფერმის ცხოველები აჯანყდებიან და ძალაუფლებას იღებენ, მაგრამ მალევე ხვდებიან, რომ ახალი მმართველები ძველებზე ნაკლებად არ იქცევიან.",
+        price: "დაახლ. 9–13₾",
+        theme: "farm",
+        tags: ["ცხოველები", "აჯანყება", "ფერმა", "მოკლე"]
+      },
+      {
+        title: "მარტინ იდენი",
+        author: "ჯეკ ლონდონი",
+        summary: "უბრალო მეზღვაური სიყვარულისა და ცოდნის წყურვილით იწყებს წერას და სწავლას, თუმცა წარმატების შემდეგ სულ სხვა იმედგაცრუებას ხვდება.",
+        price: "დაახლ. 15–20₾",
+        theme: "pen",
+        tags: ["მწერალი", "სიყვარული", "სწავლა", "მეზღვაური"]
+      },
+      {
+        title: "ალქიმიკოსი",
+        author: "პაულო კოელიო",
+        summary: "ახალგაზრდა მწყემსი სიზმრის კვალდაკვალ ესპანეთიდან ეგვიპტისკენ მიდის და გზად საკუთარ თავს უკეთ იცნობს.",
+        price: "დაახლ. 12–16₾",
+        theme: "desert",
+        tags: ["მწყემსი", "განძი", "გზა", "მსუბუქი"]
+      },
+      {
+        title: "ოსტატი და მარგარიტა",
+        author: "მიხეილ ბულგაკოვი",
+        summary: "მოსკოვში გამოჩენილი იდუმალი უცხოელი ქალაქს თავდაყირა აყენებს, პარალელურად კი მწერლისა და ქალის სიყვარულის ამბავი მიდის.",
+        price: "დაახლ. 18–25₾",
+        theme: "moon",
+        tags: ["კატა", "ჯადოქრობა", "სიყვარული", "ქალაქი"]
+      },
+      {
+        title: "დათა თუთაშხია",
+        author: "ჭაბუა ამირეჯიბი",
+        summary: "კაცი საკუთარი წესებით ცხოვრობს, ხან კანონს ემალება და ხან უსამართლობას ებრძვის — მის ცხოვრებას სხვების თვალით ვიგებთ.",
+        price: "დაახლ. 20–28₾",
+        theme: "mountains",
+        tags: ["საქართველო", "თავისუფლება", "ცხოვრება", "ამბავი"]
+      },
+      {
+        title: "დიდოსტატის მარჯვენა",
+        author: "კონსტანტინე გამსახურდია",
+        summary: "სვეტიცხოვლის აშენების დროს ოსტატის ხელოვნება, მეფის ძალაუფლება და ადამიანური ვნებები ერთმანეთს ეჯახება.",
+        price: "დაახლ. 15–22₾",
+        theme: "arch",
+        tags: ["სვეტიცხოველი", "ოსტატი", "მეფე", "ძველი დრო"]
+      },
+      {
+        title: "შერლოკ ჰოლმსის თავგადასავალი",
+        author: "ართურ კონან დოილი",
+        summary: "დაკვირვებული დეტექტივი და მისი ერთგული მეგობარი ჩახლართულ საქმეებს წვრილმანი დეტალებით ხსნიან.",
+        price: "დაახლ. 12–17₾",
+        theme: "lens",
+        tags: ["დეტექტივი", "გამოძიება", "საიდუმლო", "მკვლელობა"]
+      },
+      {
+        title: "ჰობიტი",
+        author: "ჯ. რ. რ. ტოლკინი",
+        summary: "მშვიდი ცხოვრების მოყვარული ჰობიტი მოულოდნელად დრაკონის განძის დასაბრუნებელ ლაშქრობაში ერთვება.",
+        price: "დაახლ. 16–22₾",
+        theme: "hills",
+        tags: ["დრაკონი", "განძი", "მოგზაურობა", "ჯადოსნური"]
+      },
+      {
+        title: "კუნძული განძისა",
+        author: "რობერტ ლუის სტივენსონი",
+        summary: "ძველი რუკა ბიჭს მეკობრეებთან ერთად შორეულ კუნძულზე მიაყენებს, სადაც ნდობა და ეშმაკობა ყველაფერს წყვეტს.",
+        price: "დაახლ. 11–16₾",
+        theme: "compass",
+        tags: ["მეკობრეები", "რუკა", "გემი", "კუნძული"]
+      },
+      {
+        title: "80 დღე დედამიწის გარშემო",
+        author: "ჟიულ ვერნი",
+        summary: "სანაძლეოს გამო ერთი კაცი ცდილობს მთელ მსოფლიოს ზუსტად 80 დღეში შემოუაროს მატარებლით, გემითა და სხვა ტრანსპორტით.",
+        price: "დაახლ. 12–16₾",
+        theme: "globe",
+        tags: ["სანაძლეო", "გზა", "სისწრაფე", "მოგზაურობა"]
+      },
+      {
+        title: "გრაფი მონტე-კრისტო",
+        author: "ალექსანდრე დიუმა",
+        summary: "უსამართლოდ დაპატიმრებული ახალგაზრდა ციხიდან თავს აღწევს, სიმდიდრეს პოულობს და მათზე შურისძიებას იწყებს, ვინც დაღუპა.",
+        price: "დაახლ. 20–28₾",
+        theme: "key",
+        tags: ["ციხე", "შურისძიება", "განძი", "სიმდიდრე"]
+      },
+      {
+        title: "სამი მუშკეტერი",
+        author: "ალექსანდრე დიუმა",
+        summary: "სოფლიდან ჩასული ახალგაზრდა დ'არტანიანი სამ გამბედავ მუშკეტერთან მეგობრობს და სასახლის ინტრიგებში ეხვევა.",
+        price: "დაახლ. 18–24₾",
+        theme: "stars",
+        tags: ["მეგობრობა", "ჩხუბი", "სასახლე", "თავგადასავალი"]
+      },
+      {
+        title: "ნათელი ღამეები",
+        author: "ფიოდორ დოსტოევსკი",
+        summary: "მარტოსული ახალგაზრდა ქალაქის ღამეებში გოგოს გაიცნობს და რამდენიმე დღეში მთელ თავის გრძნობებს აცლის.",
+        price: "დაახლ. 8–12₾",
+        theme: "bridge",
+        tags: ["ერთ ღამეში", "მოკლე", "სიყვარული", "ღამე"]
+      },
+      {
+        title: "მეტამორფოზა",
+        author: "ფრანც კაფკა",
+        summary: "ერთ დილას კაცი უზარმაზარ მწერად იღვიძებს და ხვდება, რომ ოჯახსა და სამსახურს მისი სარგებელი უფრო აინტერესებდა, ვიდრე თავად ის.",
+        price: "დაახლ. 8–12₾",
+        theme: "door",
+        tags: ["მწერი", "მოკლე", "ოჯახი", "უცნაური"]
+      },
+      {
+        title: "უცხო",
+        author: "ალბერ კამიუ",
+        summary: "ახალგაზრდა კაცი გარშემომყოფების მოლოდინებისგან სრულიად გულგრილად ცხოვრობს, სანამ ერთი შემთხვევითი ამბავი მის ცხოვრებას ცვლის.",
+        price: "დაახლ. 10–14₾",
+        theme: "sun",
+        tags: ["მოკლე", "ზღვა", "ცხოვრება", "მარტივი"]
+      },
+      {
+        title: "მოხუცი და ზღვა",
+        author: "ერნესტ ჰემინგუეი",
+        summary: "დიდხანს უიღბლო მეთევზე ოკეანეში უზარმაზარ თევზს იჭერს და მარტო უწევს ბრძოლა, რომ ნაპირამდე მიიტანოს.",
+        price: "დაახლ. 9–13₾",
+        theme: "waves",
+        tags: ["მეთევზე", "ზღვა", "თევზი", "მოკლე"]
+      },
+      {
+        title: "დიდი გეტსბი",
+        author: "ფ. სკოტ ფიცჯერალდი",
+        summary: "ხმაურიანი წვეულებების მიღმა იდუმალი მილიონერი ძველი სიყვარულის დაბრუნებას ცდილობს, მაგრამ ყველაფერი სხვანაირად მთავრდება.",
+        price: "დაახლ. 12–16₾",
+        theme: "lights",
+        tags: ["წვეულება", "სიყვარული", "ფული", "მოკლე"]
+      },
+      {
+        title: "ფრენკენშტაინი",
+        author: "მერი შელი",
+        summary: "მეცნიერი სიცოცხლეს ქმნის, მაგრამ შექმნილ არსებას მიატოვებს — მარტოობა და გაბრაზება მძიმე ამბად იქცევა.",
+        price: "დაახლ. 12–17₾",
+        theme: "lightning",
+        tags: ["მონსტრი", "მეცნიერი", "საშიში", "მარტოობა"]
+      },
+      {
+        title: "დრაკულა",
+        author: "ბრემ სტოკერი",
+        summary: "მთებში მცხოვრები ძველი გრაფი ქალაქში ინაცვლებს და მასთან დაპირისპირება იწყება.",
+        price: "დაახლ. 15–21₾",
+        theme: "castle",
+        tags: ["ვამპირი", "ღამე", "საშიში", "მთები"]
+      },
+      {
+        title: "451 გრადუსი ფარენჰაიტით",
+        author: "რეი ბრედბერი",
+        summary: "ადგილას, სადაც წიგნების დაწვა ჩვეულებრივი ამბავია, მეხანძრე ეჭვქვეშ აყენებს ყველაფერს, რაც აქამდე სჯეროდა.",
+        price: "დაახლ. 13–18₾",
+        theme: "flame",
+        tags: ["წიგნები", "ცეცხლი", "მომავალი"]
+      },
+      {
+        title: "მარსიანელი",
+        author: "ენდი უირი",
+        summary: "მარსზე მარტო დარჩენილი ასტრონავტი იუმორით და მოხერხებულობით ცდილობს გადარჩენას.",
+        price: "დაახლ. 16–22₾",
+        theme: "orbit",
+        tags: ["მარსი", "კოსმოსი", "გადარჩენა", "სასაცილო"]
+      },
+      {
+        title: "საუბრები ფსიქოლოგიაზე",
+        author: "ზურაბ მხეიძე",
+        summary: "მარტივ და გასაგებ ენაზე განხილულია ადამიანის ჩვევები, შიშები, ურთიერთობები და ყოველდღიური არჩევანი.",
+        price: "დაახლ. 14–20₾",
+        theme: "dialogue",
+        tags: ["ჩვევები", "შიში", "ურთიერთობა", "ქართული"]
+      },
+      {
+        title: "ატომური ჩვევები",
+        author: "ჯეიმს ქლირი",
+        summary: "პატარა, თითქმის შეუმჩნეველი ყოველდღიური ქცევები დროთა განმავლობაში დიდ ცვლილებებს იწვევს.",
+        price: "დაახლ. 18–25₾",
+        theme: "steps",
+        tags: ["ჩვევები", "დღის წესრიგი", "თვითგანვითარება"]
+      },
+      {
+        title: "ფიქრები სწრაფი და ნელი",
+        author: "დანიელ კანემანი",
+        summary: "გვიჩვენებს, როდის ვფიქრობთ სწრაფად და როდის — ნელა და დაკვირვებით, რაც შეცდომებს ამცირებს.",
+        price: "დაახლ. 20–28₾",
+        theme: "balance",
+        tags: ["ფიქრი", "გადაწყვეტილება", "ადამიანი"]
+      },
+      {
+        title: "Sapiens — ადამიანთა მოკლე ისტორია",
+        author: "იუვალ ნოახ ჰარარი",
+        summary: "როგორ გაძლიერდნენ ადამიანები მსოფლიოში — შეთანხმებებით, ფულით და ერთად მუშაობით.",
+        price: "დაახლ. 22–30₾",
+        theme: "timeline",
+        tags: ["ისტორია", "ადამიანები", "საზოგადოება"]
+      },
+      {
+        title: "ქალაქი და ძაღლები",
+        author: "მარიო ვარგას ლიოსა",
+        summary: "სამხედრო სასწავლებლის ბიჭების ცხოვრებაში სიმკაცრე, ჩხუბი და ახალგაზრდული ჯიუტობა ერთმანეთში იხლართება.",
+        price: "დაახლ. 16–22₾",
+        theme: "grid",
+        tags: ["სამხედრო", "ახალგაზრდობა", "სკოლა"]
+      },
+      {
+        title: "კაცი, რომელსაც ცოლი ქუდში აერია",
+        author: "ოლივერ საქსი",
+        summary: "მოკლე და ცოცხალი ამბები იმაზე, თუ როგორ მუშაობს ადამიანის ტვინი და აღქმა უცნაურ შემთხვევებში.",
+        price: "დაახლ. 15–21₾",
+        theme: "hat",
+        tags: ["ტვინი", "ამბები", "უცნაური"]
+      }
+    ];
+
+    const PALETTES = [
+      ["#2563eb", "#1d4ed8", "#1e3a8a"],
+      ["#0284c7", "#0369a1", "#1e3a8a"],
+      ["#3b82f6", "#2563eb", "#1d4ed8"],
+      ["#1d4ed8", "#312e81", "#1e1b4b"]
+    ];
+
+    function renderCoverArt(theme, idx) {
+      const [c1, c2, c3] = PALETTES[idx % PALETTES.length];
+      const scenes = {
+        voyage: `
+          <polygon points="260,125 340,50 420,125" fill="rgba(255,255,255,0.14)"/>
+          <rect x="320" y="75" width="40" height="50" rx="6" fill="rgba(255,255,255,0.22)"/>
+          <circle cx="110" cy="48" r="18" fill="rgba(255,255,255,0.16)"/>
+        `,
+        planet: `
+          <circle cx="330" cy="68" r="32" fill="rgba(255,255,255,0.2)"/>
+          <ellipse cx="330" cy="68" rx="56" ry="12" transform="rotate(-18 330 68)" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
+          <circle cx="95" cy="42" r="4" fill="#fff"/>
+          <circle cx="155" cy="64" r="2.5" fill="#dbeafe"/>
+        `,
+        watch: `
+          <circle cx="335" cy="70" r="38" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+          <ellipse cx="335" cy="70" rx="22" ry="12" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <circle cx="335" cy="70" r="5" fill="#ffffff"/>
+        `,
+        farm: `
+          <rect x="275" y="65" width="110" height="45" rx="6" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+          <line x1="295" y1="65" x2="295" y2="110" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+          <line x1="330" y1="65" x2="330" y2="110" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+          <line x1="365" y1="65" x2="365" y2="110" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+        `,
+        pen: `
+          <polygon points="355,28 378,51 315,114 286,120 292,91" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+          <line x1="80" y1="52" x2="170" y2="52" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+        `,
+        desert: `
+          <path d="M220,125 Q300,72 420,115 L420,176 L220,176 Z" fill="rgba(255,255,255,0.16)"/>
+          <circle cx="350" cy="45" r="20" fill="rgba(255,255,255,0.25)"/>
+        `,
+        moon: `
+          <path d="M345,32 A30,30 0 1,0 370,84 A24,24 0 1,1 345,32 Z" fill="rgba(255,255,255,0.45)"/>
+          <circle cx="285" cy="54" r="3" fill="#fff"/>
+          <circle cx="395" cy="95" r="2.5" fill="#dbeafe"/>
+        `,
+        mountains: `
+          <polygon points="240,125 305,46 365,125" fill="rgba(255,255,255,0.18)"/>
+          <polygon points="315,125 370,62 425,125" fill="rgba(255,255,255,0.26)"/>
+        `,
+        arch: `
+          <path d="M295,125 L295,75 A35,35 0 0,1 365,75 L365,125" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+          <line x1="280" y1="125" x2="380" y2="125" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+        `,
+        lens: `
+          <circle cx="325" cy="64" r="26" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.55)" stroke-width="3"/>
+          <line x1="344" y1="83" x2="374" y2="113" stroke="rgba(255,255,255,0.65)" stroke-width="5" stroke-linecap="round"/>
+        `,
+        hills: `
+          <circle cx="330" cy="135" r="68" fill="rgba(255,255,255,0.15)"/>
+          <circle cx="275" cy="145" r="50" fill="rgba(255,255,255,0.22)"/>
+        `,
+        compass: `
+          <circle cx="330" cy="68" r="34" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
+          <polygon points="330,42 338,68 330,94 322,68" fill="rgba(255,255,255,0.4)"/>
+        `,
+        globe: `
+          <circle cx="330" cy="68" r="34" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
+          <ellipse cx="330" cy="68" rx="16" ry="34" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+          <line x1="296" y1="68" x2="364" y2="68" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        `,
+        key: `
+          <circle cx="305" cy="68" r="18" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+          <line x1="323" y1="68" x2="375" y2="68" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+          <line x1="360" y1="68" x2="360" y2="82" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+        `,
+        stars: `
+          <polygon points="330,36 336,54 355,54 340,65 346,83 330,72 314,83 320,65 305,54 324,54" fill="rgba(255,255,255,0.35)"/>
+        `,
+        bridge: `
+          <path d="M250,115 Q330,55 410,115" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+          <line x1="280" y1="92" x2="280" y2="115" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+          <line x1="330" y1="74" x2="330" y2="115" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+          <line x1="380" y1="92" x2="380" y2="115" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        `,
+        door: `
+          <rect x="305" y="34" width="50" height="82" rx="4" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
+          <circle cx="345" cy="76" r="3.5" fill="#fff"/>
+        `,
+        sun: `
+          <circle cx="330" cy="68" r="24" fill="rgba(255,255,255,0.35)"/>
+          <line x1="330" y1="26" x2="330" y2="36" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/>
+          <line x1="330" y1="100" x2="330" y2="110" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/>
+          <line x1="288" y1="68" x2="298" y2="68" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/>
+          <line x1="362" y1="68" x2="372" y2="68" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/>
+        `,
+        waves: `
+          <path d="M250,65 Q275,50 300,65 T350,65 T400,65" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+          <path d="M260,88 Q285,73 310,88 T360,88 T405,88" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2.5"/>
+        `,
+        lights: `
+          <circle cx="295" cy="52" r="8" fill="rgba(255,255,255,0.35)"/>
+          <circle cx="335" cy="44" r="11" fill="rgba(255,255,255,0.45)"/>
+          <circle cx="372" cy="66" r="7" fill="rgba(255,255,255,0.3)"/>
+        `,
+        lightning: `
+          <polygon points="340,30 305,72 330,72 318,108 358,64 332,64" fill="rgba(255,255,255,0.45)"/>
+        `,
+        castle: `
+          <rect x="295" y="54" width="70" height="62" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+          <polygon points="295,54 330,28 365,54" fill="rgba(255,255,255,0.28)"/>
+        `,
+        flame: `
+          <path d="M330,30 C352,55 360,75 345,98 C338,108 322,108 315,98 C300,75 308,55 330,30 Z" fill="rgba(255,255,255,0.38)"/>
+        `,
+        orbit: `
+          <circle cx="330" cy="68" r="22" fill="rgba(255,255,255,0.28)"/>
+          <circle cx="382" cy="42" r="7" fill="rgba(255,255,255,0.55)"/>
+          <path d="M275,92 A75,28 0 0,0 385,48" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+        `,
+        dialogue: `
+          <rect x="275" y="38" width="54" height="36" rx="10" fill="rgba(255,255,255,0.22)"/>
+          <rect x="322" y="64" width="58" height="36" rx="10" fill="rgba(255,255,255,0.36)"/>
+        `,
+        steps: `
+          <rect x="275" y="92" width="24" height="16" rx="3" fill="rgba(255,255,255,0.25)"/>
+          <rect x="303" y="72" width="24" height="36" rx="3" fill="rgba(255,255,255,0.35)"/>
+          <rect x="331" y="50" width="24" height="58" rx="3" fill="rgba(255,255,255,0.48)"/>
+        `,
+        balance: `
+          <line x1="330" y1="36" x2="330" y2="108" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+          <line x1="285" y1="56" x2="375" y2="56" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+          <circle cx="285" cy="74" r="12" fill="rgba(255,255,255,0.25)"/>
+          <circle cx="375" cy="74" r="12" fill="rgba(255,255,255,0.25)"/>
+        `,
+        timeline: `
+          <line x1="265" y1="68" x2="395" y2="68" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+          <circle cx="285" cy="68" r="6" fill="#fff"/>
+          <circle cx="330" cy="68" r="6" fill="#fff"/>
+          <circle cx="375" cy="68" r="6" fill="#fff"/>
+        `,
+        grid: `
+          <rect x="290" y="38" width="80" height="72" rx="6" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
+          <line x1="316" y1="38" x2="316" y2="110" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="344" y1="38" x2="344" y2="110" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+        `,
+        hat: `
+          <ellipse cx="330" cy="84" rx="48" ry="10" fill="rgba(255,255,255,0.35)"/>
+          <path d="M298,84 L305,46 L355,46 L362,84 Z" fill="rgba(255,255,255,0.45)"/>
+        `
+      };
+
+      const body = scenes[theme] || `
+        <circle cx="330" cy="68" r="34" fill="rgba(255,255,255,0.2)"/>
+        <polygon points="320,52 346,68 320,84" fill="rgba(255,255,255,0.4)"/>
+      `;
+
+      return `
+        <svg class="cover-art" viewBox="0 0 440 176" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="55%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
+            </linearGradient>
+          </defs>
+          <rect width="440" height="176" fill="url(#g-${idx})"/>
+          ${body}
+        </svg>
+      `;
+    }
+
+    const gridEl = document.getElementById("booksGrid");
+    const searchEl = document.getElementById("searchInput");
+    const countEl = document.getElementById("countText");
+    const siteNameEl = document.getElementById("siteName");
+    const addModalEl = document.getElementById("addModal");
+    const addFormEl = document.getElementById("addForm");
+
+    const savedName = localStorage.getItem("personal_book_site_name");
+    if (savedName) {
+      siteNameEl.textContent = savedName;
+      document.title = `${savedName} — წიგნები`;
+    }
+
+    siteNameEl.addEventListener("input", () => {
+      const val = siteNameEl.textContent.trim() || "სახელი";
+      localStorage.setItem("personal_book_site_name", val);
+      document.title = `${val} — წიგნები`;
+    });
+
+    function normalize(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[„“"«»'’.,!?;:()–—-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function matchesQuery(book, rawQuery) {
+      const q = normalize(rawQuery);
+      if (!q) return true;
+
+      const haystack = normalize([
+        book.title,
+        book.author,
+        book.summary,
+        book.price,
+        ...(book.tags || [])
+      ].join(" "));
+
+      if (haystack.includes(q)) return true;
+
+      const tokens = q.split(" ").filter(t => t.length >= 2);
+      if (!tokens.length) return true;
+
+      return tokens.every(token => {
+        if (haystack.includes(token)) return true;
+        if (token.length >= 4) {
+          const stem = token.slice(0, -2);
+          return stem.length >= 3 && haystack.includes(stem);
+        }
+        return false;
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderBooks() {
+      const q = searchEl.value;
+      const filtered = BOOKS.filter(b => matchesQuery(b, q));
+
+      countEl.textContent = q.trim()
+        ? `ნაპოვნია: ${filtered.length} წიგნი (სულ ${BOOKS.length})`
+        : `სულ: ${BOOKS.length} წიგნი`;
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="empty">ამ მოთხოვნით წიგნი ვერ მოიძებნა. სცადე სხვა სიტყვა ან მიახლოებითი ფრაზა.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((book, idx) => `
+        <article class="card">
+          <div class="cover">
+            ${renderCoverArt(book.theme, idx)}
+            <div class="cover-author">${escapeHtml(book.author)}</div>
+            <div class="cover-title">${escapeHtml(book.title)}</div>
+          </div>
+          <div class="card-body">
+            <div class="field-row">
+              <span class="field-label">სახელი:</span>
+              <span class="field-value">${escapeHtml(book.title)}</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">ავტორი:</span>
+              <span class="field-value">${escapeHtml(book.author)}</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">მოკლე შინაარსი:</span>
+              <span class="field-value">${escapeHtml(book.summary)}</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">მიახლოებითი ფასი:</span>
+              <span class="field-value"><span class="price-value">${escapeHtml(book.price)}</span></span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", renderBooks);
+
+    document.getElementById("openAddBtn").addEventListener("click", () => {
+      addModalEl.classList.add("open");
+      document.getElementById("bookTitle").focus();
+    });
+
+    document.getElementById("cancelAddBtn").addEventListener("click", () => {
+      addModalEl.classList.remove("open");
+      addFormEl.reset();
+    });
+
+    addModalEl.addEventListener("click", (e) => {
+      if (e.target === addModalEl) {
+        addModalEl.classList.remove("open");
+      }
+    });
+
+    addFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("bookTitle").value.trim();
+      const author = document.getElementById("bookAuthor").value.trim();
+      const summary = document.getElementById("bookSummary").value.trim();
+      const price = document.getElementById("bookPrice").value.trim();
+
+      if (!title || !author || !summary || !price) return;
+
+      BOOKS.unshift({ title, author, summary, price, theme: "custom", tags: [] });
+      renderBooks();
+      addModalEl.classList.remove("open");
+      addFormEl.reset();
+    });
+
+    renderBooks();
+  </script>
+</body>
+</html>
